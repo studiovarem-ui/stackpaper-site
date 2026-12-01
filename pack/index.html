@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stackpaper — Open pack</title><style>:root{--bg:#F6F3FA;--card:#fff;--ink:#16151B;--mute:#6B6A75;--line:#E7E2EF;--accent:#6B4FD3}
+@media (prefers-color-scheme:dark){:root{--bg:#121117;--card:#1C1A24;--ink:#F3F1F8;--mute:#A6A3B3;--line:#2C2937;--accent:#B7A4FF}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+main{max-width:680px;margin:0 auto;padding:40px 16px 72px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:18px;margin:32px 0 8px}
+p,li{color:var(--ink)}.mute{color:var(--mute);font-size:14px}a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:16px 0}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px}
+@media (prefers-color-scheme:dark){.btn{color:#16151B}}
+ul{padding-left:20px}</style></head><body><main><h1>Stackpaper pack</h1><p id="msg" class="mute">Opening the app…</p>
+<p><a id="open" class="btn" href="#">Open in Stackpaper</a></p>
+<p class="mute" id="hint">If nothing happens, install Stackpaper from the App Store first, then come back and tap the button.</p>
+<script>
+(function () {
+  var m = /[?&#]pack=([a-z0-9-]{1,40})/i.exec(location.href), ko = /^ko/i.test(navigator.language || '');
+  var a = document.getElementById('open'), msg = document.getElementById('msg'), hint = document.getElementById('hint');
+  if (ko) { document.querySelector('h1').textContent = 'Stackpaper 팩'; a.textContent = 'Stackpaper 에서 열기'; hint.textContent = '아무 일도 없으면 App Store 에서 Stackpaper 를 먼저 설치한 뒤, 이 페이지로 돌아와 버튼을 누르세요.'; }
+  if (!m) { msg.textContent = ko ? '팩 주소가 올바르지 않습니다.' : 'This pack link is not valid.'; a.style.display = 'none'; return; }
+  var url = 'stackpaper://pack/' + m[1].toLowerCase();
+  a.href = url; msg.textContent = ko ? '앱을 여는 중…' : 'Opening the app…';
+  setTimeout(function () { location.href = url; }, 300);
+})();
+</script></main></body></html>
